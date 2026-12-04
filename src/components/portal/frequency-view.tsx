@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, CalendarCheck, CheckCircle2, Info } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Info } from "lucide-react";
 
 import { frequencyCourses, type FrequencyCourse } from "@/lib/data/frequency";
 import { cn } from "@/lib/utils";
@@ -62,13 +62,6 @@ function loadCourses(): FrequencyCourse[] {
   return base;
 }
 
-function saveCourses(list: FrequencyCourse[]) {
-  window.localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(list.map((course) => ({ code: course.code, absences: course.absences }))),
-  );
-}
-
 export function FrequencyView() {
   const [courses, setCourses] = useState<FrequencyCourse[]>(frequencyCourses.map((c) => ({ ...c })));
 
@@ -82,14 +75,6 @@ export function FrequencyView() {
     const amberCount = courses.filter((c) => metrics(c).status === "amber").length;
     return { totalAbsences, redCount, amberCount, total: courses.length };
   }, [courses]);
-
-  function simulate(code: string) {
-    setCourses((prev) => {
-      const next = prev.map((c) => (c.code === code ? { ...c, absences: c.absences + 1 } : c));
-      saveCourses(next);
-      return next;
-    });
-  }
 
   return (
     <div className="space-y-6">
@@ -188,18 +173,6 @@ export function FrequencyView() {
                 <span>Aulas lecionadas: <strong className="text-foreground">{course.taught}</strong></span>
                 <span>Faltas dadas: <strong className="text-foreground">{course.absences}</strong></span>
               </div>
-
-              <div className="mt-5 flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => simulate(course.code)}
-                  className="inline-flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
-                >
-                  <CalendarCheck className="size-4" />
-                  Simular falta
-                </button>
-                <span className="text-xs text-muted-foreground">Demonstração</span>
-              </div>
             </article>
           );
         })}
@@ -207,7 +180,7 @@ export function FrequencyView() {
 
       <p className="flex items-start gap-2 text-xs text-muted-foreground">
         <Info className="mt-0.5 size-4 shrink-0" />
-        O limite de faltas corresponde a 25% das aulas previstas, arredondado para baixo. Os dados são fictícios e podem ser alterados com o botão “Simular falta”.
+        O limite de faltas corresponde a 25% das aulas previstas, arredondado para baixo. Os dados apresentados são fictícios.
       </p>
     </div>
   );
