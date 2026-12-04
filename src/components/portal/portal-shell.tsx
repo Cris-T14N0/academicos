@@ -18,6 +18,7 @@ import {
   Loader2,
   LogOut,
   Menu,
+  Printer,
   Settings,
   UserRound,
   Wallet,
@@ -42,6 +43,7 @@ const iconMap = {
   "file-text": FileText,
   "credit-card": CreditCard,
   "life-buoy": LifeBuoy,
+  printer: Printer,
 } as const;
 
 export function PortalShell({ children }: { children: React.ReactNode }) {

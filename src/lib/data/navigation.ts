@@ -10,4 +10,5 @@ export const portalNav = [
   { label: "Documentos", href: "/portal/documentos", icon: "file-text" },
   { label: "Cartão de estudante", href: "/portal/cartao", icon: "credit-card" },
   { label: "Helpdesk", href: "/portal/helpdesk", icon: "life-buoy" },
+  { label: "Fotocópias", href: "/portal/fotocopias", icon: "printer" },
 ] as const;
