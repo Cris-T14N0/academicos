@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 
 import { PortalPageHeader } from "@/components/portal/portal-page-header";
+import { FrequencySummaryCard } from "@/components/portal/frequency-summary-card";
 import { ProgressChart } from "@/components/portal/progress-chart";
 import { StatCard } from "@/components/portal/stat-card";
 import { StatusBadge } from "@/components/portal/status-badge";
@@ -122,24 +123,27 @@ export default function PortalDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-border bg-card p-5">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg font-semibold">Requerimentos</h2>
-            <Link href="/portal/documentos" className="text-xs font-semibold text-primary">
-              Ver todos
-            </Link>
-          </div>
-          <div className="mt-4 space-y-2">
-            {portalRequests.slice(0, 1).map((request) => (
-              <div key={request.id} className="rounded-2xl border border-border p-3">
-                <div className="flex items-start justify-between gap-2">
-                  <p className="text-xs font-semibold leading-snug">{request.type}</p>
-                  <StatusBadge status={request.status} />
+        <div className="space-y-4">
+          <div className="rounded-3xl border border-border bg-card p-5">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-lg font-semibold">Requerimentos</h2>
+              <Link href="/portal/documentos" className="text-xs font-semibold text-primary">
+                Ver todos
+              </Link>
+            </div>
+            <div className="mt-4 space-y-2">
+              {portalRequests.slice(0, 1).map((request) => (
+                <div key={request.id} className="rounded-2xl border border-border p-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-xs font-semibold leading-snug">{request.type}</p>
+                    <StatusBadge status={request.status} />
+                  </div>
+                  <p className="mt-1 text-[0.65rem] text-muted-foreground">{formatShortDate(request.submitted)}</p>
                 </div>
-                <p className="mt-1 text-[0.65rem] text-muted-foreground">{formatShortDate(request.submitted)}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
+          <FrequencySummaryCard />
         </div>
       </div>
 
