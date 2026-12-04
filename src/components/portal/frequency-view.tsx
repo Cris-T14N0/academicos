@@ -161,7 +161,7 @@ export function FrequencyView() {
                   "mt-4 flex items-center gap-2 rounded-2xl px-3 py-2 text-sm",
                   m.status === "green" && "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300",
                   m.status === "amber" && "bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200",
-                  m.status === "red" && "bg-ember-50 text-ember-700 dark:bg-ember-950/40 dark:text-ember-200",
+                  m.status === "red" && "bg-ember-600 text-white dark:bg-ember-600 dark:text-white",
                 )}
               >
                 {m.status === "green" ? <CheckCircle2 className="size-4 shrink-0" /> : <AlertTriangle className="size-4 shrink-0" />}
