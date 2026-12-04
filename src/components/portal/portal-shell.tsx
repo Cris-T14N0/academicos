@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  ArrowLeft,
   Bell,
   CalendarCheck,
   CalendarDays,
@@ -12,7 +11,6 @@ import {
   ChevronRight,
   ClipboardCheck,
   CreditCard,
-  ExternalLink,
   FileText,
   GraduationCap,
   LayoutDashboard,
@@ -131,14 +129,6 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <div className="border-t border-white/10 p-3">
-        <Link
-          href="/"
-          className="mb-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-white/60 transition-colors hover:bg-white/10 hover:text-white"
-        >
-          <ArrowLeft className="size-4" />
-          Voltar ao site
-          <ExternalLink className="ml-auto size-3.5" />
-        </Link>
         <button
           type="button"
           onClick={handleLogout}
@@ -322,8 +312,6 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
           <div className="flex flex-col items-center justify-between gap-3 border-t border-border pt-5 text-[0.7rem] text-muted-foreground sm:flex-row">
             <p>© {new Date().getFullYear()} UPSantarém · Portal Académico (demonstração)</p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/privacidade" className="hover:text-foreground">Privacidade</Link>
-              <Link href="/legislacao" className="hover:text-foreground">Legislação</Link>
               <Link href="/portal/helpdesk" className="hover:text-foreground">Apoio</Link>
             </div>
           </div>

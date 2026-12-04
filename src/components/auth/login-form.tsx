@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -21,7 +21,13 @@ import { useAuth } from "@/components/providers/auth-provider";
 
 export function LoginForm({ redirectTo = "/portal" }: { redirectTo?: string }) {
   const router = useRouter();
-  const { login } = useAuth();
+  const { user, ready, login } = useAuth();
+
+  useEffect(() => {
+    if (ready && user) {
+      router.replace(redirectTo);
+    }
+  }, [ready, user, router, redirectTo]);
   const [studentNumber, setStudentNumber] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -139,15 +145,7 @@ export function LoginForm({ redirectTo = "/portal" }: { redirectTo?: string }) {
       </p>
 
       <p className="mt-6 text-center text-[0.7rem] leading-relaxed text-muted-foreground">
-        Ao entrares aceitas os{" "}
-        <Link href="/legislacao" className="font-semibold text-primary hover:underline">
-          regulamentos
-        </Link>{" "}
-        e a{" "}
-        <Link href="/privacidade" className="font-semibold text-primary hover:underline">
-          privacidade
-        </Link>
-        .
+        Protótipo demonstrativo · dados fictícios.
       </p>
     </div>
   );

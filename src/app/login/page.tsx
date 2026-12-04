@@ -1,6 +1,3 @@
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-
 import { LoginForm } from "@/components/auth/login-form";
 import { Logo } from "@/components/site/logo";
 
@@ -20,7 +17,7 @@ export default async function LoginPage({
   const redirectTo = next && next.startsWith("/portal") ? next : "/portal";
 
   return (
-    <div className="grid min-h-[calc(100vh-4.5rem)] lg:grid-cols-[0.9fr_1.1fr]">
+    <div className="grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">
       <div className="hidden bg-brand-950 p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14">
         <Logo variant="light" />
         <div className="max-w-sm">
@@ -36,10 +33,6 @@ export default async function LoginPage({
 
       <div className="flex items-center justify-center px-4 py-12 sm:px-8">
         <div className="w-full max-w-sm">
-          <Link href="/" className="mb-8 inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary">
-            <ArrowLeft className="size-3.5" />
-            Voltar ao site
-          </Link>
           <LoginForm redirectTo={redirectTo} />
         </div>
       </div>

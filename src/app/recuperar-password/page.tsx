@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowLeft, LifeBuoy } from "lucide-react";
+import { LifeBuoy } from "lucide-react";
 
 import { RecoverForm } from "@/components/auth/recover-form";
 
@@ -10,13 +9,9 @@ export const metadata = {
 
 export default function RecuperarPasswordPage() {
   return (
-    <div className="grid min-h-[calc(100vh-4.5rem)] lg:grid-cols-[0.9fr_1.1fr]">
+    <div className="grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">
       <div className="flex items-center justify-center px-4 py-12 sm:px-8">
         <div className="w-full max-w-sm">
-          <Link href="/" className="mb-8 inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary">
-            <ArrowLeft className="size-3.5" />
-            Voltar ao site
-          </Link>
           <RecoverForm />
         </div>
       </div>
