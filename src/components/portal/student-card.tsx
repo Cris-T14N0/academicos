@@ -81,13 +81,21 @@ export function StudentCard() {
               type="button"
               onClick={() => setFlipped((value) => !value)}
               aria-label={flipped ? "Ver frente do cartão" : "Ver verso do cartão"}
-              className="group relative aspect-[1.586/1] w-full max-w-md [perspective:1200px]"
+              className="group relative aspect-[1.586/1] w-full max-w-md"
+              style={{ perspective: "1200px" }}
             >
               <div
-                className="relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d]"
-                style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
+                className="relative h-full w-full"
+                style={{
+                  transformStyle: "preserve-3d",
+                  transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
+                  transition: "transform 700ms ease",
+                }}
               >
-                <div className="absolute inset-0 overflow-hidden rounded-xl border border-white/15 bg-brand-900 p-3 text-white [backface-visibility:hidden] sm:p-5">
+                <div
+                  className="absolute inset-0 overflow-hidden rounded-xl border border-white/15 bg-brand-900 p-3 text-white sm:p-5"
+                  style={{ backfaceVisibility: "hidden" }}
+                >
                   <div className="relative flex h-full flex-col justify-between">
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-2">
@@ -121,7 +129,10 @@ export function StudentCard() {
                   </div>
                 </div>
 
-                <div className="absolute inset-0 overflow-hidden rounded-xl border border-white/15 bg-brand-950 p-3 text-white [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-5">
+                <div
+                  className="absolute inset-0 overflow-hidden rounded-xl border border-white/15 bg-brand-950 p-3 text-white sm:p-5"
+                  style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+                >
                   <div className="relative flex h-full flex-col justify-between">
                     <div className="flex items-start justify-between gap-2">
                       <p className="min-w-0 text-[0.5rem] font-bold uppercase leading-relaxed tracking-[0.1em] text-sand-300 sm:text-[0.6rem] sm:tracking-[0.16em]">
