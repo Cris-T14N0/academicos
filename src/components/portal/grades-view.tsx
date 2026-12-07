@@ -31,6 +31,21 @@ const semesters = ["Todos", "2026/2027 · 1.º S", "2025/2026 · 1.º S"];
 
 const pendingUnits = grades.filter((grade) => grade.status === "Em avaliação");
 
+const GRADE_COLORS = ["#2f8cf5", "#f2b233", "#f16a6a"] as const;
+const GRADE_TEXT_COLORS = [
+  "text-sky-600 dark:text-sky-400",
+  "text-amber-500 dark:text-amber-400",
+  "text-rose-500 dark:text-rose-400",
+] as const;
+
+function gradeColor(index: number) {
+  return GRADE_COLORS[index % GRADE_COLORS.length];
+}
+
+function gradeTextColor(index: number) {
+  return GRADE_TEXT_COLORS[index % GRADE_TEXT_COLORS.length];
+}
+
 export function GradesView() {
   const [semester, setSemester] = useState("Todos");
   const [expected, setExpected] = useState<Record<string, number>>(
@@ -120,8 +135,8 @@ export function GradesView() {
                   formatter={(value) => [`${value} valores`, "Nota"]}
                 />
                 <Bar dataKey="nota" radius={[6, 6, 0, 0]}>
-                  {chartData.map((entry, index) => (
-                    <Cell key={index} fill={entry.nota >= 16 ? "#2f8cf5" : entry.nota >= 14 ? "#f2b233" : "#f16a6a"} />
+                  {chartData.map((_, index) => (
+                    <Cell key={index} fill={gradeColor(index)} />
                   ))}
                 </Bar>
               </BarChart>
@@ -195,30 +210,24 @@ export function GradesView() {
               </tr>
             </thead>
             <tbody>
-              {filtered.map((grade) => (
-                <tr key={grade.id} className="border-b border-border last:border-0">
-                  <td className="px-5 py-3 font-medium">{grade.unit}</td>
-                  <td className="px-3 py-3 text-xs text-muted-foreground">{grade.semester}</td>
-                  <td className="px-3 py-3 text-muted-foreground">{grade.ects}</td>
-                  <td className="px-3 py-3">
-                    <span
-                      className={cn(
-                        "font-display text-base font-bold",
-                        grade.status === "Aprovado"
-                          ? "text-emerald-600 dark:text-emerald-400"
-                          : grade.status === "Reprovado"
-                            ? "text-ember-600"
-                            : "text-foreground",
-                      )}
-                    >
-                      {grade.grade}
-                    </span>
-                  </td>
-                  <td className="px-5 py-3">
-                    <StatusBadge status={grade.status} />
-                  </td>
-                </tr>
-              ))}
+              {filtered.map((grade) => {
+                const colorIndex = grades.findIndex((item) => item.id === grade.id);
+                return (
+                  <tr key={grade.id} className="border-b border-border last:border-0">
+                    <td className="px-5 py-3 font-medium">{grade.unit}</td>
+                    <td className="px-3 py-3 text-xs text-muted-foreground">{grade.semester}</td>
+                    <td className="px-3 py-3 text-muted-foreground">{grade.ects}</td>
+                    <td className="px-3 py-3">
+                      <span className={cn("font-display text-base font-bold", gradeTextColor(colorIndex))}>
+                        {grade.grade}
+                      </span>
+                    </td>
+                    <td className="px-5 py-3">
+                      <StatusBadge status={grade.status} />
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
