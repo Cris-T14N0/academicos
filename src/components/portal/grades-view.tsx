@@ -58,7 +58,7 @@ export function GradesView() {
   );
 
   const chartData = useMemo(
-    () => grades.map((grade) => ({ name: grade.unit.split(" ")[0], nota: grade.grade })),
+    () => grades.map((grade) => ({ name: grade.unit, nota: grade.grade })),
     [],
   );
 
@@ -123,11 +123,20 @@ export function GradesView() {
             </div>
           </div>
 
-          <div className="mt-4 h-48 w-full">
+          <div className="mt-4 h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 8, right: 8, left: -24, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-                <XAxis dataKey="name" tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 10 }} interval={0} angle={-20} textAnchor="end" height={40} />
+                <XAxis
+                  dataKey="name"
+                  tickLine={false}
+                  axisLine={false}
+                  tick={{ fill: "var(--muted-foreground)", fontSize: 10 }}
+                  interval={0}
+                  angle={-35}
+                  textAnchor="end"
+                  height={80}
+                />
                 <YAxis domain={[0, 20]} tickLine={false} axisLine={false} tick={{ fill: "var(--muted-foreground)", fontSize: 11 }} />
                 <Tooltip
                   cursor={{ fill: "var(--muted)", opacity: 0.4 }}
