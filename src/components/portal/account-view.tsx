@@ -90,7 +90,7 @@ export function AccountView() {
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[
           { label: "Saldo atual", value: paid ? "0,00 €" : "Em dia", hint: "Sem dívidas em atraso", icon: Wallet, tone: "text-emerald-600" },
           { label: "Pago em 2026/2027", value: formatCurrency(totalPaid), hint: "2 pagamentos", icon: CheckCircle2, tone: "text-brand-600" },
@@ -253,7 +253,7 @@ export function AccountView() {
 
         {tab === "Emolumentos" ? (
           <div className="p-5">
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {fees.map((fee) => (
                 <div key={fee.label} className="flex items-center justify-between rounded-2xl border border-border px-4 py-3 text-sm">
                   <span className="text-muted-foreground">{fee.label}</span>

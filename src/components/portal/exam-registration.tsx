@@ -131,7 +131,7 @@ export function ExamRegistration() {
 
       <details className="border-t border-border pt-4">
         <summary className="cursor-pointer text-sm font-semibold">Ver regras e taxas das épocas</summary>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
         {examPeriods.map((item) => (
           <div key={item.id} className="rounded-3xl border border-border bg-card p-5">
             <div className="flex items-center justify-between">

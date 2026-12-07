@@ -79,7 +79,7 @@ export function FrequencyView() {
   return (
     <div className="space-y-6">
       <section className="rounded-3xl border border-border bg-card p-5">
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <SummaryItem label="Unidades curriculares" value={summary.total} />
           <SummaryItem label="Faltas registadas" value={summary.totalAbsences} />
           <SummaryItem label="Em atenção" value={summary.amberCount} />
@@ -92,7 +92,7 @@ export function FrequencyView() {
         </div>
       </section>
 
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         {courses.map((course) => {
           const m = metrics(course);
           const barWidth = m.limit > 0 ? Math.min(100, (course.absences / m.limit) * 100) : 0;

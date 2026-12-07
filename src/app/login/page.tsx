@@ -17,7 +17,7 @@ export default async function LoginPage({
   const redirectTo = next && next.startsWith("/portal") ? next : "/portal";
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">
+    <div className="grid min-h-screen grid-cols-1 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="hidden bg-brand-950 p-10 text-white lg:flex lg:flex-col lg:justify-between xl:p-14">
         <Logo variant="light" />
         <div className="max-w-sm">

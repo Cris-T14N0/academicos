@@ -77,7 +77,7 @@ export function EnrollmentView() {
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[
           { label: "Estado da inscrição", value: status === "Inscrito" ? "Inscrito" : "Renovada", icon: ClipboardCheck, tone: "text-emerald-600" },
           { label: "Ano curricular", value: "2.º ano", icon: GraduationCap, tone: "text-brand-600" },
@@ -99,7 +99,7 @@ export function EnrollmentView() {
         })}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="rounded-3xl border border-border bg-card">
           <div className="flex flex-col gap-2 border-b border-border p-5 sm:flex-row sm:items-center sm:justify-between">
             <div>

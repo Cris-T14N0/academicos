@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function RecuperarPasswordPage() {
   return (
-    <div className="grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">
+    <div className="grid min-h-screen grid-cols-1 lg:grid-cols-[0.9fr_1.1fr]">
       <div className="flex items-center justify-center px-4 py-12 sm:px-8">
         <div className="w-full max-w-sm">
           <RecoverForm />

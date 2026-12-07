@@ -196,7 +196,7 @@ export function HelpdeskCenter() {
 
         {tab === "Novo pedido" ? (
           <form onSubmit={submitTicket} className="p-4 sm:p-5">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
                 <Label htmlFor="service">Serviço</Label>
                 <Select id="service" value={form.service} onChange={(event) => setForm({ ...form, service: event.target.value })}>
@@ -263,7 +263,7 @@ export function HelpdeskCenter() {
 
       <details className="text-xs text-muted-foreground">
         <summary className="w-fit cursor-pointer">Contactos e horário</summary>
-        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[
           { icon: Headphones, label: "Helpdesk InfoCIIPS", value: "infociips@ipsantarem.pt", href: "mailto:infociips@ipsantarem.pt" },
           { icon: Phone, label: "Telefone", value: "243 309 520", href: "tel:+351243309520" },

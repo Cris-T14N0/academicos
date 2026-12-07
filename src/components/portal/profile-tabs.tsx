@@ -131,7 +131,7 @@ export function ProfileTabs() {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
       <aside className="space-y-4">
         <div className="rounded-3xl border border-border bg-card p-5 text-center">
           {photoUrl ? (
@@ -233,7 +233,7 @@ export function ProfileTabs() {
                 </div>
                 <Badge variant="outline">Só leitura</Badge>
               </div>
-              <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+              <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {personalFields.map((field) => (
                   <div key={field.label} className="rounded-2xl border border-border p-4">
                     <dt className="text-xs font-medium text-muted-foreground">
@@ -262,7 +262,7 @@ export function ProfileTabs() {
                   Informação do teu registo académico em 2026/2027.
                 </p>
               </div>
-              <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+              <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {academicFields.map((field) => (
                   <div key={field.label} className="rounded-2xl border border-border p-4">
                     <dt className="text-xs font-medium text-muted-foreground">
@@ -272,7 +272,7 @@ export function ProfileTabs() {
                   </div>
                 ))}
               </dl>
-              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {[
                   ["Média atual", "15,4"],
                   ["ECTS concluídos", "60"],
@@ -337,7 +337,7 @@ export function ProfileTabs() {
                 </div>
                 <Badge variant="sand">Editável</Badge>
               </div>
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5 sm:col-span-2">
                   <Label htmlFor="email">Email institucional</Label>
                   <Input id="email" type="email" value={contacts.email} onChange={(event) => setContacts({ ...contacts, email: event.target.value })} />
@@ -380,7 +380,7 @@ export function ProfileTabs() {
               <p className="text-xs text-muted-foreground">
                 Altera a senha e consulta os acessos recentes.
               </p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950/40">
                   <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   <div>

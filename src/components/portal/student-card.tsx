@@ -62,7 +62,7 @@ export function StudentCard() {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
       <div className="space-y-4">
         <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
           <div className="flex items-center justify-between">
@@ -175,7 +175,7 @@ export function StudentCard() {
 
         <div className="rounded-3xl border border-border bg-card p-5 sm:p-6">
           <h2 className="font-display text-lg font-semibold">Benefícios e utilizações</h2>
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {benefits.map((benefit) => {
               const Icon = benefit.icon;
               return (

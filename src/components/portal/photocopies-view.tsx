@@ -60,7 +60,7 @@ export function PhotocopiesView() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           <section className="rounded-3xl border border-border bg-card p-5">
             <div className="flex items-start justify-between gap-4">

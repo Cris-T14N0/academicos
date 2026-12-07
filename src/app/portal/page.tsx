@@ -40,7 +40,7 @@ export default function PortalDashboardPage() {
         description="Ano letivo 2026/2027 · 1.º semestre"
       />
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <StatCard label="Média atual" value={studentSummary.average.toFixed(1)} hint="Escala de 0 a 20" />
         <StatCard
           label="ECTS concluídos"
@@ -92,7 +92,7 @@ export default function PortalDashboardPage() {
         </div>
       </div>
 
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="rounded-3xl border border-border bg-card p-5 lg:col-span-2">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-semibold">Próximos prazos e eventos</h2>
@@ -147,7 +147,7 @@ export default function PortalDashboardPage() {
         </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="rounded-3xl border border-border bg-card p-5 lg:col-span-2">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-semibold">Avaliações em curso</h2>

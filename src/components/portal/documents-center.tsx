@@ -125,7 +125,7 @@ export function DocumentsCenter() {
         ) : null}
 
         {tab === "Documentos disponíveis" ? (
-          <div className="grid gap-3 p-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2">
             {availableDocs.map((doc) => (
               <div key={doc.name} className="flex flex-col border-t border-border py-4">
                 <div className="flex items-start justify-between gap-2">
@@ -152,7 +152,7 @@ export function DocumentsCenter() {
 
         {tab === "Novo pedido" ? (
           <form onSubmit={submitRequest} className="p-4 sm:p-5">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5 sm:col-span-2">
                 <Label htmlFor="requestType">Tipo de pedido</Label>
                 <Select id="requestType" value={form.type} onChange={(event) => setForm({ ...form, type: event.target.value })}>

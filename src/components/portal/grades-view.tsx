@@ -79,7 +79,7 @@ export function GradesView() {
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {[
           { label: "Média atual", value: studentSummary.average.toFixed(1), hint: "Escala 0–20", icon: TrendingUp, tone: "text-brand-600" },
           { label: "ECTS aprovados", value: approvedEcts, hint: "Neste ano letivo", icon: BookOpen, tone: "text-emerald-600" },
@@ -99,7 +99,7 @@ export function GradesView() {
         })}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="rounded-3xl border border-border bg-card p-5 lg:col-span-2">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
