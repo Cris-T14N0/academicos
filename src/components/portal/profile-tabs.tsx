@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BadgeCheck,
   Building2,
@@ -10,6 +10,7 @@ import {
   KeyRound,
   LockKeyhole,
   Mail,
+  Pencil,
   Phone,
   Save,
   ShieldCheck,
@@ -54,8 +55,23 @@ const academicFields = [
   { label: "Coordenador de curso", value: "Prof. Doutor Nuno Matos" },
 ];
 
+const AVATAR_STORAGE_KEY = "ups-academicos-avatar";
+
 export function ProfileTabs() {
   const [tab, setTab] = useState<TabId>("dados");
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
+  const photoInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem(AVATAR_STORAGE_KEY);
+      // Hydrate the saved photo after mount to keep server and client markup in sync.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (stored) setPhotoUrl(stored);
+    } catch {
+      // Ignore storage read errors.
+    }
+  }, []);
   const [contacts, setContacts] = useState({
     email: DEMO_USER.email,
     phone: "+351 912 345 678",
@@ -66,6 +82,30 @@ export function ProfileTabs() {
     emergencyPhone: "+351 934 567 890",
   });
   const [password, setPassword] = useState({ current: "", next: "", confirm: "" });
+
+  function handlePhotoChange(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("Seleciona um ficheiro de imagem.");
+      event.target.value = "";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === "string" ? reader.result : null;
+      if (!result) return;
+      setPhotoUrl(result);
+      try {
+        window.localStorage.setItem(AVATAR_STORAGE_KEY, result);
+      } catch {
+        // Ignore storage errors (e.g. image too large for localStorage).
+      }
+      toast.success("Foto de perfil atualizada.");
+    };
+    reader.readAsDataURL(file);
+    event.target.value = "";
+  }
 
   function saveContacts(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -94,9 +134,33 @@ export function ProfileTabs() {
     <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
       <aside className="space-y-4">
         <div className="rounded-3xl border border-border bg-card p-5 text-center">
-          <span className="mx-auto grid size-20 place-items-center rounded-md bg-brand-700 font-display text-2xl font-bold text-white">
-            {DEMO_USER.avatarInitials}
-          </span>
+          {photoUrl ? (
+            <img
+              src={photoUrl}
+              alt={`Foto de perfil de ${DEMO_USER.name}`}
+              className="mx-auto size-20 rounded-md object-cover"
+            />
+          ) : (
+            <span className="mx-auto grid size-20 place-items-center rounded-md bg-brand-700 font-display text-2xl font-bold text-white">
+              {DEMO_USER.avatarInitials}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => photoInputRef.current?.click()}
+            className="mx-auto mt-2 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            aria-label="Alterar foto de perfil"
+          >
+            <Pencil className="size-3.5" />
+            Alterar foto
+          </button>
+          <input
+            ref={photoInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={handlePhotoChange}
+          />
           <h2 className="font-display mt-3 text-lg font-semibold">{DEMO_USER.name}</h2>
           <p className="text-xs text-muted-foreground">{DEMO_USER.studentNumber}</p>
           <Badge variant="success" className="mt-3">
