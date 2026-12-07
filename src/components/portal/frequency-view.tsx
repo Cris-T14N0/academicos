@@ -95,7 +95,6 @@ export function FrequencyView() {
       <div className="grid gap-4 xl:grid-cols-2">
         {courses.map((course) => {
           const m = metrics(course);
-          const barWidth = Math.min(100, m.ratio);
           return (
             <article
               key={course.code}
@@ -125,16 +124,16 @@ export function FrequencyView() {
 
               <div className="mt-5">
                 <div className="mb-2 flex items-center justify-between text-[0.7rem] text-muted-foreground">
-                  <span>0 faltas</span>
-                  <span>25% = limite</span>
+                  <span>Presença</span>
+                  <span>100%</span>
                 </div>
                 <div
                   className="relative h-3 rounded-full bg-muted"
                   role="progressbar"
-                  aria-label={`Faltas em ${course.name}`}
+                  aria-label={`Presença em ${course.name}`}
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  aria-valuenow={Math.round(m.ratio)}
+                  aria-valuenow={Math.round(m.presence)}
                 >
                   <div
                     className={cn(
@@ -143,10 +142,12 @@ export function FrequencyView() {
                       m.status === "amber" && "bg-amber-400",
                       m.status === "red" && "bg-ember-500",
                     )}
-                    style={{ width: `${barWidth}%` }}
+                    style={{ width: `${m.presence}%` }}
                   />
                   <span className="absolute left-[75%] top-1/2 h-5 w-px -translate-y-1/2 bg-foreground/30" aria-hidden="true">
-                    <span className="absolute -top-5 left-1/2 -translate-x-1/2 text-[0.6rem] text-muted-foreground">25%</span>
+                    <span className="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap text-[0.6rem] text-muted-foreground">
+                      Limite 25% faltas
+                    </span>
                   </span>
                 </div>
               </div>
