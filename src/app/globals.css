@@ -181,6 +181,51 @@ select {
   scrollbar-color: var(--border) transparent;
 }
 
+@media (max-width: 639px) {
+  .responsive-table {
+    min-width: 0;
+  }
+
+  .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table,
+  .responsive-table > tbody,
+  .responsive-table > tbody > tr,
+  .responsive-table > tbody > tr > td {
+    display: block;
+    width: 100%;
+  }
+
+  .responsive-table > tbody > tr {
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+  }
+
+  .responsive-table > tbody > tr:last-child {
+    margin-bottom: 0;
+    border: 1px solid var(--border);
+  }
+
+  .responsive-table > tbody > tr > td {
+    padding: 0.45rem 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .responsive-table > tbody > tr > td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.1rem;
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+    font-weight: 500;
+  }
+}
+
 .prose-institutional p {
   margin-bottom: 1rem;
   line-height: 1.75;

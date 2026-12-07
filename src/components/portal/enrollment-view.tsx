@@ -112,7 +112,7 @@ export function EnrollmentView() {
             </Badge>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[42rem] text-sm">
+            <table className="responsive-table w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs font-medium text-muted-foreground">
                   <th className="px-5 py-3">Unidade curricular</th>
@@ -125,19 +125,19 @@ export function EnrollmentView() {
               <tbody>
                 {enrolledUnits.map((unit) => (
                   <tr key={unit.code} className="border-b border-border last:border-0">
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-3" data-label="Unidade curricular">
                       <p className="font-medium">{unit.name}</p>
                       <p className="text-[0.65rem] text-muted-foreground">{unit.code}</p>
                     </td>
-                    <td className="px-3 py-3 text-xs text-muted-foreground">{unit.teacher}</td>
-                    <td className="px-3 py-3 text-muted-foreground">{unit.ects}</td>
-                    <td className="px-3 py-3">
+                    <td className="px-3 py-3 text-xs text-muted-foreground" data-label="Docente">{unit.teacher}</td>
+                    <td className="px-3 py-3 text-muted-foreground" data-label="ECTS">{unit.ects}</td>
+                    <td className="px-3 py-3" data-label="Assiduidade">
                       <div className="flex items-center gap-2">
                         <Progress value={unit.attendance} className="h-1.5 w-14" />
                         <span className="text-xs text-muted-foreground">{unit.attendance}%</span>
                       </div>
                     </td>
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-3" data-label="Estado">
                       <StatusBadge status="Aprovado" />
                     </td>
                   </tr>
@@ -146,14 +146,14 @@ export function EnrollmentView() {
                   .filter((unit) => selected.includes(unit.code))
                   .map((unit) => (
                     <tr key={unit.code} className="border-b border-border bg-brand-50/40 last:border-0 dark:bg-brand-950/20">
-                      <td className="px-5 py-3">
+                      <td className="px-5 py-3" data-label="Unidade curricular">
                         <p className="font-medium">{unit.name}</p>
                         <p className="text-[0.65rem] text-muted-foreground">{unit.code} · opção</p>
                       </td>
-                      <td className="px-3 py-3 text-xs text-muted-foreground">A designar</td>
-                      <td className="px-3 py-3 text-muted-foreground">{unit.ects}</td>
-                      <td className="px-3 py-3 text-xs text-muted-foreground">—</td>
-                      <td className="px-5 py-3">
+                      <td className="px-3 py-3 text-xs text-muted-foreground" data-label="Docente">A designar</td>
+                      <td className="px-3 py-3 text-muted-foreground" data-label="ECTS">{unit.ects}</td>
+                      <td className="px-3 py-3 text-xs text-muted-foreground" data-label="Assiduidade">—</td>
+                      <td className="px-5 py-3" data-label="Estado">
                         <StatusBadge status="Pendente" />
                       </td>
                     </tr>
@@ -235,7 +235,7 @@ export function EnrollmentView() {
           <p className="text-xs text-muted-foreground">Percurso académico na UPSantarém</p>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[34rem] text-sm">
+          <table className="responsive-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-left text-xs font-medium text-muted-foreground">
                 <th className="px-5 py-3">Ano letivo</th>
@@ -249,12 +249,12 @@ export function EnrollmentView() {
             <tbody>
               {history.map((row) => (
                 <tr key={row.year} className="border-b border-border last:border-0">
-                  <td className="px-5 py-3 font-medium">{row.year}</td>
-                  <td className="px-3 py-3 text-muted-foreground">{row.yearLabel}</td>
-                  <td className="px-3 py-3 text-muted-foreground">{row.units}</td>
-                  <td className="px-3 py-3 text-muted-foreground">{row.ects}</td>
-                  <td className="px-3 py-3 font-semibold">{row.average.toFixed(1)}</td>
-                  <td className="px-5 py-3">
+                  <td className="px-5 py-3 font-medium" data-label="Ano letivo">{row.year}</td>
+                  <td className="px-3 py-3 text-muted-foreground" data-label="Ano curricular">{row.yearLabel}</td>
+                  <td className="px-3 py-3 text-muted-foreground" data-label="Unidades">{row.units}</td>
+                  <td className="px-3 py-3 text-muted-foreground" data-label="ECTS">{row.ects}</td>
+                  <td className="px-3 py-3 font-semibold" data-label="Média">{row.average.toFixed(1)}</td>
+                  <td className="px-5 py-3" data-label="Estado">
                     <StatusBadge status={row.status === "Concluído" ? "Concluído" : "Em progresso"} />
                   </td>
                 </tr>

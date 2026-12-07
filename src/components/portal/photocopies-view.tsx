@@ -70,7 +70,7 @@ export function PhotocopiesView() {
               </div>
             </div>
             <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[30rem] text-sm">
+              <table className="responsive-table w-full text-sm">
                 <thead>
                   <tr className="border-b border-border text-left text-xs font-medium text-muted-foreground">
                     <th className="pb-2 pr-3">Tipo de cópia</th>
@@ -81,12 +81,12 @@ export function PhotocopiesView() {
                 <tbody>
                   {photocopies.prices.map((item) => (
                     <tr key={`${item.format}-${item.colour}`} className="border-b border-border last:border-0">
-                      <td className="py-3 pr-3">
+                      <td className="py-3 pr-3" data-label="Tipo de cópia">
                         <span className="font-semibold">{item.format}</span>
                         <span className="text-muted-foreground"> · {item.colour}</span>
                       </td>
-                      <td className="py-3 pr-3 font-semibold">{item.price}</td>
-                      <td className="py-3 text-muted-foreground">{item.impact}</td>
+                      <td className="py-3 pr-3 font-semibold" data-label="Preço">{item.price}</td>
+                      <td className="py-3 text-muted-foreground" data-label="Saldo de cópias">{item.impact}</td>
                     </tr>
                   ))}
                 </tbody>

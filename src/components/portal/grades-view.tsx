@@ -208,7 +208,7 @@ export function GradesView() {
           </details>
         </div>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[42rem] text-sm">
+          <table className="responsive-table w-full text-sm">
             <thead>
               <tr className="border-b border-border text-left text-xs font-medium text-muted-foreground">
                 <th className="px-5 py-3">Unidade curricular</th>
@@ -223,15 +223,15 @@ export function GradesView() {
                 const colorIndex = grades.findIndex((item) => item.id === grade.id);
                 return (
                   <tr key={grade.id} className="border-b border-border last:border-0">
-                    <td className="px-5 py-3 font-medium">{grade.unit}</td>
-                    <td className="px-3 py-3 text-xs text-muted-foreground">{grade.semester}</td>
-                    <td className="px-3 py-3 text-muted-foreground">{grade.ects}</td>
-                    <td className="px-3 py-3">
+                    <td className="px-5 py-3 font-medium" data-label="Unidade curricular">{grade.unit}</td>
+                    <td className="px-3 py-3 text-xs text-muted-foreground" data-label="Semestre">{grade.semester}</td>
+                    <td className="px-3 py-3 text-muted-foreground" data-label="ECTS">{grade.ects}</td>
+                    <td className="px-3 py-3" data-label="Nota">
                       <span className={cn("font-display text-base font-bold", gradeTextColor(colorIndex))}>
                         {grade.grade}
                       </span>
                     </td>
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-3" data-label="Estado">
                       <StatusBadge status={grade.status} />
                     </td>
                   </tr>

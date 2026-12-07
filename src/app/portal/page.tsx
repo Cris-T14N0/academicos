@@ -156,7 +156,7 @@ export default function PortalDashboardPage() {
             </Link>
           </div>
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[34rem] text-sm">
+            <table className="responsive-table w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs font-medium text-muted-foreground">
                   <th className="pb-2 pr-3">Unidade curricular</th>
@@ -168,12 +168,10 @@ export default function PortalDashboardPage() {
               <tbody>
                 {recentGrades.map((grade) => (
                   <tr key={grade.id} className="border-b border-border last:border-0">
-                    <td className="py-2.5 pr-3 font-medium">{grade.unit}</td>
-                    <td className="py-2.5 pr-3 text-muted-foreground">{grade.ects}</td>
-                    <td className="py-2.5 pr-3 font-semibold">{grade.grade}</td>
-                    <td className="py-2.5">
-                      <StatusBadge status={grade.status} />
-                    </td>
+                    <td className="py-2.5 pr-3 font-medium" data-label="Unidade curricular">{grade.unit}</td>
+                    <td className="py-2.5 pr-3 text-muted-foreground" data-label="ECTS">{grade.ects}</td>
+                    <td className="py-2.5 pr-3 font-semibold" data-label="Nota">{grade.grade}</td>
+                    <td className="py-2.5" data-label="Estado"><StatusBadge status={grade.status} /></td>
                   </tr>
                 ))}
               </tbody>

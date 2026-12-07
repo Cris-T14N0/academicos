@@ -295,7 +295,7 @@ export function ProfileTabs() {
                   <span className="text-xs text-muted-foreground">{grades.length} unidades</span>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[34rem] text-sm">
+                  <table className="responsive-table w-full text-sm">
                     <thead>
                       <tr className="border-b border-border bg-muted/40 text-left text-xs font-medium text-muted-foreground">
                         <th className="px-4 py-2.5">Unidade curricular</th>
@@ -307,10 +307,10 @@ export function ProfileTabs() {
                     <tbody>
                       {grades.map((grade) => (
                         <tr key={grade.id} className="border-b border-border last:border-0">
-                          <td className="px-4 py-3 font-medium">{grade.unit}</td>
-                          <td className="px-3 py-3 text-xs text-muted-foreground">{grade.semester}</td>
-                          <td className="px-3 py-3 text-muted-foreground">{grade.ects}</td>
-                          <td className="px-4 py-3 text-right">
+                          <td className="px-4 py-3 font-medium" data-label="Unidade curricular">{grade.unit}</td>
+                          <td className="px-3 py-3 text-xs text-muted-foreground" data-label="Ano letivo · semestre">{grade.semester}</td>
+                          <td className="px-3 py-3 text-muted-foreground" data-label="ECTS">{grade.ects}</td>
+                          <td className="px-4 py-3 text-right" data-label="Nota">
                             <span className="font-display font-bold">{grade.status === "Em avaliação" ? "—" : grade.grade}</span>
                             <span className="ml-2 text-[0.65rem] text-muted-foreground">{grade.status}</span>
                           </td>

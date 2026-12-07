@@ -175,7 +175,7 @@ export function AccountView() {
 
         {tab === "Movimentos" ? (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[44rem] text-sm">
+            <table className="responsive-table w-full text-sm">
               <thead>
                 <tr className="border-b border-border text-left text-xs font-medium text-muted-foreground">
                   <th className="px-5 py-3">Descrição</th>
@@ -189,15 +189,15 @@ export function AccountView() {
               <tbody>
                 {filtered.map((item) => (
                   <tr key={item.id} className="border-b border-border last:border-0">
-                    <td className="px-5 py-3">
+                    <td className="px-5 py-3" data-label="Descrição">
                       <p className="font-medium">{item.description}</p>
                       <p className="text-[0.65rem] text-muted-foreground">{item.id}</p>
                     </td>
-                    <td className="px-3 py-3 text-xs text-muted-foreground">{formatDate(item.date, { day: "2-digit", month: "short", year: "numeric" })}</td>
-                    <td className="px-3 py-3 text-xs text-muted-foreground">{item.method ?? "—"}</td>
-                    <td className="px-3 py-3 font-semibold">{formatCurrency(item.amount)}</td>
-                    <td className="px-3 py-3"><StatusBadge status={item.status} /></td>
-                    <td className="px-5 py-3 text-right">
+                    <td className="px-3 py-3 text-xs text-muted-foreground" data-label="Data">{formatDate(item.date, { day: "2-digit", month: "short", year: "numeric" })}</td>
+                    <td className="px-3 py-3 text-xs text-muted-foreground" data-label="Método">{item.method ?? "—"}</td>
+                    <td className="px-3 py-3 font-semibold" data-label="Valor">{formatCurrency(item.amount)}</td>
+                    <td className="px-3 py-3" data-label="Estado"><StatusBadge status={item.status} /></td>
+                    <td className="px-5 py-3 text-right" data-label="Comprovativo">
                       {item.status !== "Pendente" ? (
                         <button
                           type="button"
