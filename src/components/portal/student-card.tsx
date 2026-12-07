@@ -84,10 +84,8 @@ export function StudentCard() {
               className="group relative aspect-[1.586/1] w-full max-w-md [perspective:1200px]"
             >
               <div
-                className={cn(
-                  "relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d]",
-                  flipped && "[transform:rotateY(180deg)]",
-                )}
+                className="relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d]"
+                style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
               >
                 <div className="absolute inset-0 overflow-hidden rounded-xl border border-white/15 bg-brand-900 p-3 text-white [backface-visibility:hidden] sm:p-5">
                   <div className="relative flex h-full flex-col justify-between">
