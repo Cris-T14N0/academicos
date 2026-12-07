@@ -204,7 +204,11 @@ export function GradesView() {
                     <span
                       className={cn(
                         "font-display text-base font-bold",
-                        grade.grade >= 16 ? "text-emerald-600 dark:text-emerald-400" : grade.grade >= 10 ? "text-foreground" : "text-ember-600",
+                        grade.status === "Aprovado"
+                          ? "text-emerald-600 dark:text-emerald-400"
+                          : grade.status === "Reprovado"
+                            ? "text-ember-600"
+                            : "text-foreground",
                       )}
                     >
                       {grade.grade}
